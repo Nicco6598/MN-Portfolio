@@ -123,7 +123,7 @@ const ContactPage = () => {
                 className="font-bold leading-none"
                 style={{
                   fontFamily: "var(--font-mono)",
-                  color: "#00FFEA",
+                  color: "#00ffd2",
                   fontSize: "clamp(2rem, 5vw, 3rem)",
                 }}
               >
@@ -145,19 +145,12 @@ const ContactPage = () => {
               DETAILS
             </p>
             {contactMethods.map((method) => (
-              <div
-                key={method.label}
-                className="flex items-start gap-4 rounded-2xl p-5"
-                style={{
-                  background: "#0F1115",
-                  border: "1px solid rgba(255,255,255,0.06)",
-                }}
-              >
+              <div key={method.label} className="card p-5 flex items-start gap-4">
                 <div
                   className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl"
-                  style={{ background: "rgba(0,255,234,0.06)", border: "1px solid rgba(0,255,234,0.15)" }}
+                  style={{ background: "rgba(0,255,210,0.05)", border: "1px solid rgba(0,255,210,0.15)" }}
                 >
-                  <method.icon className="h-4 w-4" style={{ color: "#00FFEA" }} />
+                  <method.icon className="h-4 w-4 text-cyan" />
                 </div>
                 <div>
                   <p className="text-label text-ash/50 mb-1">{method.label}</p>
@@ -182,11 +175,7 @@ const ContactPage = () => {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-2xl p-4 transition-all"
-                  style={{
-                    background: "#0F1115",
-                    border: "1px solid rgba(255,255,255,0.06)",
-                  }}
+                  className="card p-4 flex items-center gap-3 transition-all"
                 >
                   <s.icon className="h-4 w-4 text-ash" />
                   <span className="text-sm text-ash">{s.label}</span>
@@ -198,10 +187,7 @@ const ContactPage = () => {
         </div>
 
         {/* Right — form */}
-        <div
-          className="rounded-2xl p-8"
-          style={{ background: "#0F1115", border: "1px solid rgba(255,255,255,0.06)" }}
-        >
+        <div className="card p-8">
           {submitted ? (
             <motion.div
               className="flex flex-col items-center justify-center gap-5 py-20 text-center"
@@ -211,9 +197,9 @@ const ContactPage = () => {
             >
               <div
                 className="flex h-14 w-14 items-center justify-center rounded-2xl"
-                style={{ background: "rgba(0,255,234,0.08)", border: "1px solid rgba(0,255,234,0.2)" }}
+                style={{ background: "rgba(0,255,210,0.08)", border: "1px solid rgba(0,255,210,0.2)" }}
               >
-                <CheckCircle className="h-6 w-6" style={{ color: "#00FFEA" }} />
+                <CheckCircle className="h-6 w-6 text-cyan" />
               </div>
               <p className="text-xl font-semibold text-frost">{t("form_success_title")}</p>
             </motion.div>
@@ -262,7 +248,7 @@ const ContactPage = () => {
                   {...register("projectType")}
                   className="h-11 w-full rounded-xl px-4 text-sm appearance-none transition-all"
                   style={inputBase}
-                  onFocus={(e) => ((e.target as HTMLSelectElement).style.borderColor = "rgba(0,255,234,0.3)")}
+                  onFocus={(e) => ((e.target as HTMLSelectElement).style.borderColor = "rgba(0,255,210,0.3)")}
                   onBlur={(e) => ((e.target as HTMLSelectElement).style.borderColor = "rgba(255,255,255,0.08)")}
                 >
                   <option value="" style={{ background: "#0D1117" }}>{t("select_placeholder")}</option>
@@ -294,8 +280,7 @@ const ContactPage = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-                style={{ background: "#00FFEA", color: "#070A0F" }}
+                className="flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 bg-cyan text-void"
               >
                 {isSubmitting ? t("submitting") : t("submit_btn")}
                 <Send className="h-4 w-4" />

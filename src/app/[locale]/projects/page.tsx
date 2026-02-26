@@ -117,10 +117,7 @@ export default function ProjectsPage() {
 
       <section className="container space-y-5">
         {/* Filters */}
-        <div
-          className="rounded-2xl p-5 space-y-4"
-          style={{ background: "#0D1117", border: "1px solid rgba(255,255,255,0.06)" }}
-        >
+        <div className="card p-5 space-y-4">
           {/* Search row */}
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             <div className="relative flex-1">
@@ -153,10 +150,7 @@ export default function ProjectsPage() {
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
                 className="h-11 rounded-xl px-4 text-sm text-ash outline-none transition appearance-none pr-8"
-                style={{
-                  background: "#0F1115",
-                  border: "1px solid rgba(255,255,255,0.06)",
-                }}
+                style={{ color: "var(--color-ash)" }}
               >
                 <option value={ALL_TYPES}>{t("filter_all")}</option>
                 {typeOptions.map((o) => (
@@ -170,8 +164,8 @@ export default function ProjectsPage() {
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
                 className="h-11 rounded-xl px-4 text-sm text-ash outline-none transition appearance-none"
                 style={{
-                  background: "#0F1115",
-                  border: "1px solid rgba(255,255,255,0.06)",
+                  background: "var(--color-card)",
+                  border: "1px solid rgba(255,255,255,0.04)",
                 }}
               >
                 <option value="date-desc">{t("sort_recent")}</option>
@@ -204,7 +198,7 @@ export default function ProjectsPage() {
                   className="tag transition"
                   style={
                     active
-                      ? { borderColor: "rgba(0,255,234,0.4)", color: "#00FFEA", background: "rgba(0,255,234,0.06)" }
+                      ? { borderColor: "rgba(0,255,210,0.4)", color: "#00ffd2", background: "rgba(0,255,210,0.06)" }
                       : {}
                   }
                 >
@@ -281,13 +275,7 @@ export default function ProjectsPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.04, duration: 0.4 }}
-                  className="group flex flex-col rounded-2xl overflow-hidden transition-all"
-                  style={{
-                    background: "#0F1115",
-                    border: isFocused
-                      ? "1px solid rgba(0,255,234,0.4)"
-                      : "1px solid rgba(255,255,255,0.06)",
-                  }}
+                  className="group flex flex-col card"
                 >
                   {/* Image */}
                   <div className="relative aspect-[16/10] overflow-hidden bg-void">

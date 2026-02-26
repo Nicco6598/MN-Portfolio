@@ -82,6 +82,9 @@ export default async function RootLayout({
           <a href="#main-content" className="skip-link">
             Skip to content
           </a>
+
+          <IntroLoader />
+          <CustomCursor />
           {/* Ambient glow top-right */}
           <div
             className="pointer-events-none fixed top-0 right-0 w-[600px] h-[600px] opacity-[0.06]"
@@ -100,8 +103,6 @@ export default async function RootLayout({
             }}
             aria-hidden="true"
           />
-          <IntroLoader />
-          <CustomCursor />
           <SmoothScroll>
             <Navbar />
             <main id="main-content" className="relative z-10">

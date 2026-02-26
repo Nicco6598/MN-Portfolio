@@ -98,8 +98,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               href={project.vercelLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition hover:opacity-90"
-              style={{ background: "#00FFEA", color: "#070A0F" }}
+              className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition hover:opacity-90 bg-cyan text-void"
             >
               Live Demo <ExternalLink className="h-4 w-4" />
             </a>
@@ -173,8 +172,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 {todoItems.map((item, i) => (
                   <li key={i} className="flex items-start gap-4 text-sm text-ash leading-relaxed">
                     <span
-                      className="flex-shrink-0 text-label mt-0.5"
-                      style={{ color: "#00FFEA", fontFamily: "var(--font-mono)" }}
+                      className="flex-shrink-0 text-label mt-0.5 text-cyan"
+                      style={{ fontFamily: "var(--font-mono)" }}
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -188,10 +187,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         {/* Right — meta sidebar */}
         <div className="space-y-6">
-          <div
-            className="rounded-2xl p-6 space-y-5"
-            style={{ background: "#0D1117", border: "1px solid rgba(255,255,255,0.06)" }}
-          >
+          <div className="card p-6 space-y-5">
             <h3 className="text-label text-ash/50">PROJECT INFO</h3>
 
             {[
@@ -231,8 +227,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
           <Link
             href={`/projects/${nextProject.id}`}
-            className="flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium flex-shrink-0 transition hover:opacity-90"
-            style={{ background: "#00FFEA", color: "#070A0F" }}
+            className="flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium flex-shrink-0 transition hover:opacity-90 bg-cyan text-void"
             data-cursor="NEXT"
           >
             {isEn ? "View" : "Vai"}
