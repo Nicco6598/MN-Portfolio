@@ -57,9 +57,9 @@ const skillData: SkillCategory[] = [
 ];
 
 const levelColors: Record<SkillLevel, string> = {
-  expert: "#00FFEA",
-  advanced: "#7B2FFF",
-  intermediate: "#FF6B35",
+  expert: "#00ffd2",
+  advanced: "#d946ef",
+  intermediate: "#f43f5e",
 };
 
 const levelPercentage: Record<SkillLevel, number> = {
@@ -134,14 +134,10 @@ export default function SkillTree() {
                   setActiveCategory(cat.id);
                   setExpandedSkill(null);
                 }}
-                className="flex-shrink-0 lg:flex-shrink rounded-xl px-4 py-3 text-left text-sm transition-all"
-                style={{
-                  background: active ? "rgba(0,255,234,0.06)" : "transparent",
-                  border: active
-                    ? "1px solid rgba(0,255,234,0.2)"
-                    : "1px solid rgba(255,255,255,0.06)",
-                  color: active ? "#F0F4F8" : "#8892A4",
-                }}
+                className={`flex-shrink-0 lg:flex-shrink rounded-xl px-4 py-3 text-left text-sm transition-all border ${active
+                  ? "bg-cyan/10 border-cyan/30 text-frost"
+                  : "bg-white/[0.02] border-white/5 text-ash"
+                  }`}
                 initial={{ opacity: 0, y: 12 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
@@ -182,14 +178,18 @@ export default function SkillTree() {
               >
                 <button
                   onClick={() => handleSkillToggle(skill.name)}
-                  className="w-full text-left rounded-xl p-4 transition-all"
+                  className="card w-full text-left p-4 !bg-transparent transition-all duration-300"
                   style={{
-                    background: expanded
-                      ? "rgba(0,255,234,0.04)"
-                      : "#0F1115",
-                    border: expanded
-                      ? "1px solid rgba(0,255,234,0.18)"
-                      : "1px solid rgba(255,255,255,0.06)",
+                    borderColor: expanded ? `${levelColors[skill.level]}40` : "rgba(255,255,255,0.05)",
+                    boxShadow: expanded ? `0 0 20px ${levelColors[skill.level]}10` : "none"
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = `${levelColors[skill.level]}60`;
+                    e.currentTarget.style.background = `${levelColors[skill.level]}05`;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = expanded ? `${levelColors[skill.level]}40` : "rgba(255,255,255,0.05)";
+                    e.currentTarget.style.background = "transparent";
                   }}
                 >
                   <div className="flex items-center justify-between gap-4">

@@ -97,122 +97,120 @@ function Hero() {
 
       <div className="container relative z-10 pt-24">
         <div className="max-w-5xl">
-        {/* Status badge */}
-        <motion.div
-          className="flex items-center gap-2 mb-10"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 2.1 }}
-        >
-          <span
-            className="h-2 w-2 rounded-full animate-pulse"
-            style={{ background: "#00FFEA" }}
-          />
-          <span
-            className="text-label"
-            style={{ color: "#8892A4", fontFamily: "var(--font-mono)" }}
+          {/* Status badge */}
+          <motion.div
+            className="flex items-center gap-2 mb-10"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 2.1 }}
           >
-            {t("available_for")}
-          </span>
-          <span
-            className="text-label animate-blink"
-            style={{ color: "#00FFEA", fontFamily: "var(--font-mono)" }}
-          >
-            _
-          </span>
-        </motion.div>
+            <span
+              className="h-2 w-2 rounded-full animate-pulse"
+              style={{ background: "#00FFEA" }}
+            />
+            <span
+              className="text-label"
+              style={{ color: "#8892A4", fontFamily: "var(--font-mono)" }}
+            >
+              {t("available_for")}
+            </span>
+            <span
+              className="text-label animate-blink"
+              style={{ color: "#00FFEA", fontFamily: "var(--font-mono)" }}
+            >
+              _
+            </span>
+          </motion.div>
 
-        {/* Kinetic headline */}
-        <h1 className="text-display text-frost mb-10" style={{ fontFamily: "var(--font-display)" }}>
-          <motion.span
-            className="block"
-            initial={{ opacity: 0, y: 40 }}
+          {/* Kinetic headline */}
+          <h1 className="text-display text-frost mb-10" style={{ fontFamily: "var(--font-display)" }}>
+            <motion.span
+              className="block"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            >
+              Building
+            </motion.span>
+            <motion.span
+              className="block"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                WebkitTextStroke: "1px rgba(248,250,252,0.2)",
+                color: "transparent",
+              }}
+            >
+              {words[0]} {words[1]}
+            </motion.span>
+            <motion.span
+              className="block text-gradient-brand"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            >
+              experiences.
+            </motion.span>
+          </h1>
+
+          {/* Sub */}
+          <motion.p
+            className="max-w-xl text-lg text-ash mb-12 leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 2.0, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
           >
-            Building
-          </motion.span>
-          <motion.span
-            className="block"
-            initial={{ opacity: 0, y: 40 }}
+            {t("hero_sub")}
+          </motion.p>
+
+          {/* CTAs */}
+          <motion.div
+            className="flex flex-wrap gap-4"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 2.15, ease: [0.16, 1, 0.3, 1] }}
-            style={{
-              WebkitTextStroke: "1px rgba(240,244,248,0.3)",
-              color: "transparent",
-            }}
+            transition={{ duration: 0.8, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            {words[0]} {words[1]}
-          </motion.span>
-          <motion.span
-            className="block text-gradient-brand"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 2.3, ease: [0.16, 1, 0.3, 1] }}
-          >
-            experiences.
-          </motion.span>
-        </h1>
+            <Link
+              href="/projects"
+              className="flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition bg-cyan text-void"
+              data-cursor="VIEW"
+            >
+              {t("cta_projects")}
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/contact"
+              className="flex items-center gap-2 rounded-xl border border-white/10 px-6 py-3 text-sm font-medium transition hover:border-white/20 text-ash"
+              data-cursor="CONTACT"
+            >
+              {t("cta_contact")}
+            </Link>
+          </motion.div>
 
-        {/* Sub */}
-        <motion.p
-          className="max-w-xl text-lg text-ash mb-12 leading-relaxed"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 2.5 }}
-        >
-          {t("subtitle")}
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div
-          className="flex flex-wrap gap-4 mb-16"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 2.6 }}
-        >
-          <Link
-            href="/projects"
-            className="flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition"
-            style={{ background: "#00FFEA", color: "#070A0F" }}
-            data-cursor="VIEW"
+          {/* Stats row */}
+          <motion.div
+            className="grid grid-cols-3 gap-6 max-w-lg"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 2.7 }}
           >
-            {t("cta_projects")}
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-          <Link
-            href="/contact"
-            className="flex items-center gap-2 rounded-xl border px-6 py-3 text-sm font-medium transition hover:border-white/20"
-            style={{ borderColor: "rgba(255,255,255,0.1)", color: "#8892A4" }}
-            data-cursor="CONTACT"
-          >
-            {t("cta_contact")}
-          </Link>
-        </motion.div>
-
-        {/* Stats row */}
-        <motion.div
-          className="grid grid-cols-3 gap-6 max-w-lg"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 2.7 }}
-        >
-          {[
-            { value: String(trackedProjects), label: "Projects shipped" },
-            { value: "7", label: "Audits completed" },
-            { value: experienceYears, label: "Years experience", suffix: "y" },
-          ].map(({ value, label, suffix }) => (
-            <div key={label}>
-              <div
-                className="text-number"
-                style={{ fontFamily: "var(--font-mono)", color: "#F0F4F8" }}
-              >
-                <AnimatedNumber value={value} suffix={suffix} />
+            {[
+              { value: String(trackedProjects), label: "Projects shipped" },
+              { value: "7", label: "Audits completed" },
+              { value: experienceYears, label: "Years experience", suffix: "y" },
+            ].map(({ value, label, suffix }) => (
+              <div key={label}>
+                <div
+                  className="text-number"
+                  style={{ fontFamily: "var(--font-mono)", color: "#F0F4F8" }}
+                >
+                  <AnimatedNumber value={value} suffix={suffix} />
+                </div>
+                <div className="text-label text-ash/50 mt-1">{label}</div>
               </div>
-              <div className="text-label text-ash/50 mt-1">{label}</div>
-            </div>
-          ))}
-        </motion.div>
+            ))}
+          </motion.div>
         </div>
       </div>
 
@@ -279,12 +277,8 @@ function WorkCard({ project, index, locale }: {
       <Link href={`/projects/${project.id}`} data-cursor="VIEW">
         {/* Card */}
         <div
-          className="rounded-2xl overflow-hidden transition-all duration-500"
+          className="card"
           style={{
-            background: "#0F1115",
-            border: hovered
-              ? "1px solid rgba(0,255,234,0.3)"
-              : "1px solid rgba(255,255,255,0.06)",
             transform: hovered ? "translateY(-4px)" : "translateY(0)",
           }}
         >
@@ -481,10 +475,10 @@ function AboutNarrative() {
         {/* Right — narrative text */}
         <div className="space-y-10">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-6"
+            className="space-y-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="text-lg text-ash leading-relaxed">
               {t("profile.description")}
@@ -701,8 +695,8 @@ function AuditsTeaser() {
       <motion.div
         className="rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8"
         style={{
-          background: "linear-gradient(135deg, rgba(0,255,234,0.04) 0%, rgba(123,47,255,0.04) 100%)",
-          border: "1px solid rgba(0,255,234,0.12)",
+          background: "linear-gradient(135deg, rgba(0,255,210,0.03) 0%, rgba(217,70,239,0.03) 100%)",
+          border: "1px solid rgba(0,255,210,0.1)",
         }}
         initial={{ opacity: 0, y: 30 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -711,9 +705,9 @@ function AuditsTeaser() {
         <div className="flex items-start gap-5">
           <div
             className="flex h-12 w-12 items-center justify-center rounded-xl flex-shrink-0"
-            style={{ background: "rgba(0,255,234,0.08)", border: "1px solid rgba(0,255,234,0.2)" }}
+            style={{ background: "rgba(0,255,210,0.05)", border: "1px solid rgba(0,255,210,0.15)" }}
           >
-            <Shield className="h-5 w-5" style={{ color: "#00FFEA" }} />
+            <Shield className="h-5 w-5 text-cyan" />
           </div>
           <div>
             <p className="text-label text-ash/50 mb-2">SMART CONTRACT SECURITY</p>
@@ -732,8 +726,7 @@ function AuditsTeaser() {
 
         <Link
           href="/audits"
-          className="flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold flex-shrink-0 transition hover:opacity-90"
-          style={{ background: "#00FFEA", color: "#070A0F" }}
+          className="flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold flex-shrink-0 transition hover:opacity-90 bg-cyan text-void"
           data-cursor="OPEN"
         >
           View Audits
@@ -754,10 +747,9 @@ function ContactCTA() {
   return (
     <section ref={ref} className="container pb-20">
       <motion.div
-        className="rounded-2xl p-10 md:p-16 text-center space-y-8"
+        className="rounded-2xl p-10 md:p-16 text-center space-y-8 bg-surface"
         style={{
-          background: "#0D1117",
-          border: "1px solid rgba(255,255,255,0.06)",
+          border: "1px solid rgba(255,255,255,0.04)",
         }}
         initial={{ opacity: 0, y: 30 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -780,8 +772,7 @@ function ContactCTA() {
         <div className="flex flex-wrap gap-4 justify-center">
           <Link
             href="/contact"
-            className="flex items-center gap-2 rounded-xl px-8 py-4 text-sm font-semibold transition hover:opacity-90"
-            style={{ background: "#00FFEA", color: "#070A0F" }}
+            className="flex items-center gap-2 rounded-xl px-8 py-4 text-sm font-semibold transition hover:opacity-90 bg-cyan text-void"
             data-cursor="CONTACT"
           >
             {t("contact_cta")}
@@ -791,8 +782,7 @@ function ContactCTA() {
             href="https://github.com/Nicco6598"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-xl border px-8 py-4 text-sm transition hover:border-white/20 hover:text-frost"
-            style={{ borderColor: "rgba(255,255,255,0.1)", color: "#8892A4" }}
+            className="flex items-center gap-2 rounded-xl border border-white/10 px-8 py-4 text-sm transition hover:border-white/20 text-ash"
           >
             <Github className="h-4 w-4" />
             GitHub
