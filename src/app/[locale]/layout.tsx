@@ -1,25 +1,31 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
-import { Playfair_Display, Space_Grotesk } from "next/font/google";
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
-import { notFound } from 'next/navigation';
-import { routing } from '@/i18n/routing';
+import { DM_Sans, JetBrains_Mono } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
 import "../globals.css";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import IntroLoader from "@/components/layout/intro-loader";
+import CustomCursor from "@/components/layout/custom-cursor";
+import SmoothScroll from "@/components/layout/smooth-scroll";
 
-const display = Playfair_Display({
-  weight: ["400", "500", "600", "700"],
+const dmSans = DM_Sans({
   subsets: ["latin"],
+  axes: ["opsz"],
   variable: "--font-display",
+  display: "swap",
+  preload: true,
 });
 
-const grotesk = Space_Grotesk({
-  weight: ["400", "500", "600", "700"],
+const jetbrainsMono = JetBrains_Mono({
+  weight: ["400", "500"],
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-mono",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -29,11 +35,11 @@ export const metadata: Metadata = {
     template: "%s · Marco Niccolini",
   },
   description:
-    "Creo brand digitali e prodotti Web3 end-to-end: design systems, interfacce immersive e smart contract pronti per la produzione.",
+    "Web & Blockchain Engineer. dApps, smart contract (Ethereum/Polygon), React + Solidity + Node.js. 9 progetti shippati, 7 audit.",
   openGraph: {
     title: "Marco Niccolini — Web & Blockchain Engineer",
     description:
-      "Unisco product design e sviluppo fullstack per esperienze digitali audaci, con focus su Web3 e interfacce immersive.",
+      "Building bold digital experiences and decentralized infrastructures.",
     url: "https://mn-portfolio-orpin.vercel.app",
     siteName: "Marco Niccolini Portfolio",
     images: [
@@ -41,7 +47,7 @@ export const metadata: Metadata = {
         url: "/og-cover.png",
         width: 1200,
         height: 630,
-        alt: "Preview portfolio Marco Niccolini",
+        alt: "Marco Niccolini — Web & Blockchain Engineer",
       },
     ],
   },
@@ -53,7 +59,7 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
-  params
+  params,
 }: {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
@@ -67,20 +73,43 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className="bg-base">
-      <body
-        className={`${display.variable} ${grotesk.variable} antialiased text-frost bg-base`}
-      >
+    <html
+      lang={locale}
+      className={`${dmSans.variable} ${jetbrainsMono.variable} bg-void`}
+    >
+      <body className="antialiased text-frost bg-void" style={{ fontFamily: "var(--font-display)" }}>
         <NextIntlClientProvider messages={messages}>
-          <div className="relative min-h-screen bg-base text-frost">
-            <div className="pointer-events-none fixed inset-0 bg-grid-overlay opacity-25" />
-            <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,122,41,0.08),transparent_45%)]" />
-            <IntroLoader />
+          <a href="#main-content" className="skip-link">
+            Skip to content
+          </a>
+          {/* Ambient glow top-right */}
+          <div
+            className="pointer-events-none fixed top-0 right-0 w-[600px] h-[600px] opacity-[0.06]"
+            style={{
+              background:
+                "radial-gradient(circle at top right, #00FFEA, transparent 65%)",
+            }}
+            aria-hidden="true"
+          />
+          {/* Ambient glow bottom-left */}
+          <div
+            className="pointer-events-none fixed bottom-0 left-0 w-[500px] h-[500px] opacity-[0.05]"
+            style={{
+              background:
+                "radial-gradient(circle at bottom left, #7B2FFF, transparent 65%)",
+            }}
+            aria-hidden="true"
+          />
+          <IntroLoader />
+          <CustomCursor />
+          <SmoothScroll>
             <Navbar />
-            <main className="relative z-10 pt-32">{children}</main>
+            <main id="main-content" className="relative z-10">
+              {children}
+            </main>
             <Footer />
-            <Analytics />
-          </div>
+          </SmoothScroll>
+          <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>
