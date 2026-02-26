@@ -114,6 +114,7 @@
     "Navbar": {
         "home": "Home",
         "projects": "Projects",
+        "audits": "Audits",
         "contact": "Contact",
         "cv_it": "CV (IT)",
         "cv_en": "CV (EN)"
