@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
-import { ArrowUpRight, Shield, AlertTriangle, CheckCircle, Info } from "lucide-react";
+import { ArrowUpRight, Shield } from "lucide-react";
 import Link from "next/link";
+import { AuditCard } from "@/components/audits/audit-card";
 
 export const metadata: Metadata = {
   title: "Smart Contract Audits",
@@ -150,12 +151,12 @@ const audits: AuditItem[] = [
   },
 ];
 
-const severityConfig: Record<Severity, { color: string; bg: string; border: string }> = {
-  Critical: { color: "#FF4444", bg: "rgba(255,68,68,0.08)", border: "rgba(255,68,68,0.2)" },
-  High: { color: "#FF6B35", bg: "rgba(255,107,53,0.08)", border: "rgba(255,107,53,0.2)" },
-  Medium: { color: "#FFB800", bg: "rgba(255,184,0,0.08)", border: "rgba(255,184,0,0.2)" },
-  Low: { color: "#00FFEA", bg: "rgba(0,255,234,0.06)", border: "rgba(0,255,234,0.15)" },
-  Info: { color: "#7B2FFF", bg: "rgba(123,47,255,0.06)", border: "rgba(123,47,255,0.15)" },
+export const severityConfig: Record<Severity, { color: string; bg: string; border: string }> = {
+  Critical: { color: "#f43f5e", bg: "rgba(244,63,94,0.08)", border: "rgba(244,63,94,0.2)" },
+  High: { color: "#fb7185", bg: "rgba(251,113,133,0.08)", border: "rgba(251,113,133,0.2)" },
+  Medium: { color: "#fbbf24", bg: "rgba(251,191,36,0.06)", border: "rgba(251,191,36,0.15)" },
+  Low: { color: "#00ffd2", bg: "rgba(0,255,210,0.06)", border: "rgba(0,255,210,0.15)" },
+  Info: { color: "#d946ef", bg: "rgba(217,70,239,0.06)", border: "rgba(217,70,239,0.15)" },
 };
 
 const totalFindings = audits.reduce(
@@ -174,17 +175,13 @@ export default async function AuditsPage() {
 
   return (
     <div className="pb-24">
-      {/* Header */}
       <section className="container pt-24 pb-16" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
         <p className="text-label text-ash/40 mb-6" style={{ fontFamily: "var(--font-mono)" }}>
           SMART CONTRACT SECURITY
         </p>
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] items-end">
           <div className="space-y-4 max-w-2xl">
-            <h1
-              className="text-display-md text-frost"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
+            <h1 className="text-display-md text-frost" style={{ fontFamily: "var(--font-display)" }}>
               Security Audits
             </h1>
             <p className="text-lg text-ash leading-relaxed">
@@ -194,48 +191,23 @@ export default async function AuditsPage() {
             </p>
           </div>
 
-          {/* Stats */}
-          <div
-            className="rounded-2xl p-6 space-y-4 min-w-[200px]"
-            style={{ background: "#0D1117", border: "1px solid rgba(255,255,255,0.06)" }}
-          >
+          <div className="card p-6 space-y-4 min-w-[200px]">
             <p className="text-label text-ash/40">FINDINGS SUMMARY</p>
             {(["Critical", "High", "Medium", "Low", "Info"] as Severity[]).map((sev) => {
               const cfg = severityConfig[sev];
               const count = totalFindings[sev] || 0;
               return (
                 <div key={sev} className="flex items-center justify-between gap-4">
-                  <span
-                    className="text-label px-2 py-0.5 rounded"
-                    style={{ color: cfg.color, background: cfg.bg, border: `1px solid ${cfg.border}` }}
-                  >
+                  <span className="text-label px-2 py-0.5 rounded" style={{ color: cfg.color, background: cfg.bg, border: `1px solid ${cfg.border}` }}>
                     {sev}
                   </span>
-                  <span
-                    className="font-bold"
-                    style={{ fontFamily: "var(--font-mono)", color: cfg.color }}
-                  >
-                    {count}
-                  </span>
+                  <span className="font-bold" style={{ fontFamily: "var(--font-mono)", color: cfg.color }}>{count}</span>
                 </div>
               );
             })}
-            <div
-              className="pt-3 flex items-center justify-between"
-              style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}
-            >
-              <span className="text-label text-ash/50">TOTAL</span>
-              <span
-                className="font-bold text-frost"
-                style={{ fontFamily: "var(--font-mono)" }}
-              >
-                {Object.values(totalFindings).reduce((a, b) => a + b, 0)}
-              </span>
-            </div>
           </div>
         </div>
 
-        {/* Stats row */}
         <div className="mt-10 flex flex-wrap gap-8">
           {[
             { value: "7", label: isEn ? "Audits completed" : "Audit completati" },
@@ -243,14 +215,7 @@ export default async function AuditsPage() {
             { value: "100%", label: isEn ? "Critical findings resolved" : "Critici risolti" },
           ].map(({ value, label }) => (
             <div key={label}>
-              <div
-                className="font-bold leading-none"
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  color: "#00FFEA",
-                  fontSize: "clamp(2rem, 5vw, 3.5rem)",
-                }}
-              >
+              <div className="font-bold leading-none" style={{ fontFamily: "var(--font-mono)", color: "#00ffd2", fontSize: "clamp(2rem, 5vw, 3.5rem)" }}>
                 {value}
               </div>
               <div className="text-label text-ash/50 mt-1">{label}</div>
@@ -259,114 +224,21 @@ export default async function AuditsPage() {
         </div>
       </section>
 
-      {/* Audit list */}
       <section className="container py-16 space-y-6">
         {audits.map((audit, index) => (
-          <div
-            key={audit.id}
-            className="rounded-2xl overflow-hidden transition-all group"
-            style={{ background: "#0F1115", border: "1px solid rgba(255,255,255,0.06)" }}
-          >
-            {/* Header row */}
-            <div className="p-6 flex flex-col md:flex-row md:items-center gap-5 justify-between">
-              <div className="flex items-start gap-5">
-                {/* Index */}
-                <span
-                  className="text-label flex-shrink-0 mt-1"
-                  style={{ color: "#4A5568", fontFamily: "var(--font-mono)" }}
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <div className="space-y-2">
-                  <div className="flex items-center flex-wrap gap-2">
-                    <h2 className="text-lg font-semibold text-frost">{audit.name}</h2>
-                    {audit.findings.some((f) => f.severity === "Critical") && (
-                      <AlertTriangle
-                        className="h-4 w-4 flex-shrink-0"
-                        style={{ color: "#FF4444" }}
-                      />
-                    )}
-                    <span
-                      className="flex items-center gap-1 text-label"
-                      style={{ color: "#00FFEA" }}
-                    >
-                      <CheckCircle className="h-3 w-3" /> {audit.status}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    <span className="tag">{audit.chain}</span>
-                    <span className="tag">{audit.type}</span>
-                    <span className="tag">{audit.year}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Findings badges */}
-              <div className="flex flex-wrap gap-2 md:flex-shrink-0">
-                {audit.findings.map(({ severity, count }) => {
-                  const cfg = severityConfig[severity];
-                  return (
-                    <span
-                      key={severity}
-                      className="text-label px-2.5 py-1 rounded"
-                      style={{ color: cfg.color, background: cfg.bg, border: `1px solid ${cfg.border}` }}
-                    >
-                      {count} {severity}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Highlights */}
-            <div
-              className="px-6 pb-6 space-y-2"
-              style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }}
-            >
-              <p className="text-label text-ash/30 pt-4 mb-3">KEY FINDINGS</p>
-              <ul className="space-y-2">
-                {audit.highlights.map((h, i) => (
-                  <li
-                    key={i}
-                    className="flex items-start gap-3 text-sm text-ash/70 leading-relaxed"
-                  >
-                    <span
-                      className="flex-shrink-0 mt-1 h-1.5 w-1.5 rounded-full"
-                      style={{ background: "#00FFEA", marginTop: "6px" }}
-                    />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <AuditCard key={audit.id} audit={audit as any} index={index} />
         ))}
       </section>
 
-      {/* CTA */}
       <section className="container">
-        <div
-          className="rounded-2xl p-10 text-center space-y-6"
-          style={{
-            background: "linear-gradient(135deg, rgba(0,255,234,0.04) 0%, rgba(123,47,255,0.04) 100%)",
-            border: "1px solid rgba(0,255,234,0.1)",
-          }}
-        >
+        <div className="card p-10 text-center space-y-6" style={{ background: "linear-gradient(135deg, rgba(0,255,210,0.04) 0%, rgba(217,70,239,0.04) 100%)", borderColor: "rgba(0,255,210,0.12)" }}>
           <div className="flex justify-center">
-            <div
-              className="flex h-14 w-14 items-center justify-center rounded-2xl"
-              style={{ background: "rgba(0,255,234,0.08)", border: "1px solid rgba(0,255,234,0.2)" }}
-            >
-              <Shield className="h-6 w-6" style={{ color: "#00FFEA" }} />
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl" style={{ background: "rgba(0,255,210,0.08)", border: "1px solid rgba(0,255,210,0.2)" }}>
+              <Shield className="h-6 w-6 text-cyan" />
             </div>
           </div>
           <div className="space-y-3 max-w-lg mx-auto">
-            <h2
-              className="text-2xl font-semibold text-frost"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
+            <h2 className="text-2xl font-semibold text-frost" style={{ fontFamily: "var(--font-display)" }}>
               {isEn ? "Need a security review?" : "Hai bisogno di un audit?"}
             </h2>
             <p className="text-ash">
@@ -375,11 +247,7 @@ export default async function AuditsPage() {
                 : "Revisiono contratti Solidity alla ricerca di vulnerabilità prima del deploy in mainnet. Contattami con il tuo codebase per un report dettagliato."}
             </p>
           </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 rounded-xl px-8 py-3 text-sm font-semibold transition hover:opacity-90"
-            style={{ background: "#00FFEA", color: "#070A0F" }}
-          >
+          <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl px-8 py-3 text-sm font-semibold transition hover:opacity-90 bg-cyan text-void">
             {isEn ? "Request an audit" : "Richiedi un audit"}
             <ArrowUpRight className="h-4 w-4" />
           </Link>
