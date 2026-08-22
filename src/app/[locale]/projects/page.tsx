@@ -271,7 +271,7 @@ const ProjectsPage = () => {
                   className="flex items-center gap-1.5 rounded-full border border-ember-500/30 bg-ember-500/10 px-3 py-1 text-xs text-ember-400"
                 >
                   <Search className="h-3 w-3" />
-                  <span>"{query}"</span>
+                  <span>&quot;{query}&quot;</span>
                   <button onClick={() => setQuery("")} className="hover:text-ember-300">
                     <X className="h-3 w-3" />
                   </button>
